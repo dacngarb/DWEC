@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>fill</h1>
+    <div id="id1"></div>
+    <script>
+        const array1 = [1,2,3]
+        const array2 = [4,5,6]
+        const arrayCombo = array1.concat(array2);
+        const arrayLleno1 = [...arrayCombo].fill("$");
+        const arrayLleno2 = [...arrayCombo].fill("*",3);
+        const arrayLleno4 = [...arrayCombo].fill("+",3,4);
+        document.getElementById("id1").innerHTML = ` ${arrayLleno1} <br> ${arrayLleno2} <br> ${arrayLleno4} <br>`
+    </script>
+
+    <h1>copyWithin</h1>
+    <div id="id2"></div>
+    <script>
+        let arr=[10,20,30,40,50];
+        document.getElementById("id2").innerHTML = "<br><br>" + arr.join(",");
+
+        let arr2 = arr.copyWithin(0,3);
+        document.getElementById("id2").innerHTML += "<br><br>" +arr2.join(",");
+
+        let arr3 =arr.copyWithin(2,0,1);
+        document.getElementById("id2").innerHTML += "<br><br>" +arr3.join(",");
+        
+        let arr4 =arr.copyWithin(-1,0,1);
+        document.getElementById("id2").innerHTML += "<br><br>" +arr4.join(",");
+
+        let arr5 =arr.copyWithin(-2,-1,0);
+        document.getElementById("id2").innerHTML += "<br><br>" +arr5.join(",");
+
+    </script>
+
+
+    <h1>slice</h1>
+    <div id="id3"></div>
+
+    <script>
+        let arrSlice=[10,20,30,40,50,60,70];
+        document.getElementById("id3").innerHTML = "<br><br>" + arrSlice.join(",");
+        let arrSlice2 = arrSlice.slice(3);
+        document.getElementById("id3").innerHTML += "<br><br>" +arrSlice2.join(",");
+        let arrSlice3 = arrSlice.slice(6,7);
+        document.getElementById("id3").innerHTML += "<br><br>" +arrSlice3.join(",");
+    </script>
+
+    <h1>sort</h1>
+    <div id="id4"></div>
+    <script>
+        let arrSort=[50,10,40,20,60,70,30];
+        document.getElementById("id4").innerHTML = "<br><br>" + arrSort.join(",");
+        let arrSort2 = arrSort.sort();
+        document.getElementById("id4").innerHTML += "<br><br>" +arrSort2.join(",");
+        let arrSort3 = arrSort.reverse();
+        document.getElementById("id4").innerHTML += "<br><br>" +arrSort3.join(",");
+
+        let arrObj = [
+            {"indice": 2, "Nombre": "pepe"},
+            {"indice": 3, "Nombre": "juan"},
+            {"indice": 1, "Nombre": "manue"}
+        ]
+
+        let arrSort4 = [...arrObj].sort((a,b)=> a.indice - b.indice);
+        let arrSort5 = [...arrObj].sort((a,b)=> a.Nombre.localeCompare(b.Nombre));
+
+        function mostrar(arrObj){
+            return arrObj.map((obj)=>"Indice: " + obj.indice + " Nombre: " +obj.Nombre)
+            .join("<br>")
+        }
+        document.getElementById("id4").innerHTML += "<br><br>" + mostrar(arrObj);
+        document.getElementById("id4").innerHTML += "<br><br>" + mostrar(arrSort4);
+        document.getElementById("id4").innerHTML += "<br><br>" + mostrar(arrSort5);
+
+        
+    </script>
+</body>
+</html>
