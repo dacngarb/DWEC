@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>04-10 JS Metodos funcionales 1</h1>
+
+    <h2>1. Array.from()</h2>
+    <div id="id1"></div>
+    <script>
+        let palabra = "HOLA";
+        document.getElementById("id1").innerHTML = "String: " + palabra;
+
+        let arr = Array.from(palabra);
+        document.getElementById("id1").innerHTML += "<br>Array: " + arr.join(",")
+    </script>
+
+    <h2>2. Array.of()</h2>
+    <div id="id2"></div>
+    <script>
+        let array2 = Array.of("pantalla completa", "sonido activado", "modo oscuro");
+        document.getElementById("id2").innerHTML += array2.join(", ");
+
+    </script>
+
+    <h2>3. Array.at()</h2>
+    <div id="id3"></div>
+    <script>
+        let arr3 = ["manzana", "naranja", "plátano", "melón", "sandia", "aguacate"];
+        document.getElementById("id3").innerHTML += arr3.join(", ");
+        let posicion1 = arr3.at(5);
+        let posicion2 = arr3.at(-2);
+        document.getElementById("id3").innerHTML += "<br>Posición 1: " + posicion1;
+        document.getElementById("id3").innerHTML += "<br>Posición 2: " + posicion2;
+    </script>
+
+    <h2>4. Array.prototype.with(index, value)</h2>
+    <div id="id4"></div>
+    <script>
+        let arr4 = [85, 75, 95, 65, 90];
+        document.getElementById("id4").innerHTML +=  arr4;
+        let arrIndice = arr4.with(4, 55);
+        document.getElementById("id4").innerHTML +=  "<br>"+ arrIndice;
+
+    </script>
+
+    <h2>5. Array.unshift(...args)</h2>
+    <div id="id5"></div>
+    <script>
+        let nombres = ["Ana", "Carlos", "Lucía", "Pedro", "María", "Javier", "Sofía", "Daniel"];
+        document.getElementById("id5").innerHTML +=  nombres;
+        let arrNuevo = nombres.unshift("Marta", "David");
+        document.getElementById("id5").innerHTML +=  "<br>"+ nombres.join(", ") + " -> Longitud: " + arrNuevo;
+
+    </script>
+
+    <h2>6. Array.shift()</h2>
+    <div id="id6"></div>
+    <script>
+        let arr6 = [12500, 35000, 78000, 120000, 250000, 500000, 875000, 150000];
+        document.getElementById("id6").innerHTML +=  arr6;
+        let arrEliminar = arr6.shift()
+        document.getElementById("id6").innerHTML +=  "<br>" + arr6;  
+
+    </script>
+
+    <h2>7. Array.push(...args)</h2>
+    <div id="id7"></div>
+    <script>
+        let arr7 = [120, 250, 450, 680, 950];
+        document.getElementById("id7").innerHTML +=  arr7;
+        let arraAñadir = arr7.push(350, 550)
+        document.getElementById("id7").innerHTML += "<br>" + arr7;
+
+    </script>
+
+    <h2>8. Array.pop()</h2>
+    <div id="id8"></div>
+    <script>
+        let arr8 = ["a", "b", "c", "d", "e"];
+        document.getElementById("id8").innerHTML +=  arr8;
+        let arrUltimo = arr8.pop();
+        document.getElementById("id8").innerHTML += "<br>" + arrUltimo;
+        document.getElementById("id8").innerHTML += "<br>" + arr8;
+    </script>
+
+    <h2>9. Array.fill(valor, inicio, fin)</h2>
+    <div id="id9"></div>
+    <script>
+        let arr9 = [3,5,7,8,4,3,5,6]
+        document.getElementById("id9").innerHTML += arr9;
+        let arrFill = arr9.fill(3,1,5)
+        document.getElementById("id9").innerHTML += "<br>" + arr9;
+        
+
+    </script>
+
+    <h2>10. Array.concat(arra)</h2>
+    <div id="id10"></div>
+    <script>
+        let arr10p = ["Nike", "Adidas", "Puma", "Reebok"];
+        document.getElementById("id10").innerHTML += arr10p;
+        let arr10u = ["Apple", "Samsung", "Xiaomi", "Sony"];
+        document.getElementById("id10").innerHTML += "<br>" +arr10u;
+        let arrConcat = arr10p.concat(arr10u)
+        document.getElementById("id10").innerHTML += "<br>" + arrConcat.join(", ");
+    </script>
+</body>
+</html>

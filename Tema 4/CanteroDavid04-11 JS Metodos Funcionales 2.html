@@ -26,7 +26,19 @@
     <h2>Ejercicio 2: Nombres de productos en un catálogo</h2>
     <div id="id2"></div>
     <script>
+        let arrFruta = ["manzana", "naranja", "plátano"];
+        document.getElementById("id2").innerHTML =  arrFruta.join(",");
+        let resultado = ""
+        let iterator1 = arrFruta.entries();
         
+        for (let [clave, valor] of iterator1) {
+        resultado += `Producto ${clave}: ${valor}<br>`;
+        }
+        let claves = [...arrFruta.keys()];
+        resultado += "Claves de productos: [" + claves.join(", ") + "]";
+        document.getElementById("id2").innerHTML = resultado;
+
+
     </script>
 
     <h2>Ejercicio 3: Filtrar y ordenar un registro de estudiantes</h2>
@@ -58,6 +70,16 @@
     <h2>Ejercicio 5: Reorganizar y filtrar una lista de empleados</h2>
     <div id="id5"></div>
     <script>
+        let arrEmp = [300,200, 400, 100];
+        let arrSort5 = [...arrEmp].toSorted((a, b) => a - b)
+        document.getElementById("id5").innerHTML +=   arrSort5.join(",");
+
+        let arrReverse5 = [...arrSort5].toReversed()
+        document.getElementById("id5").innerHTML += "<br><br>" + arrReverse5.join(",");
+
+        let arrSlice5 = arrReverse5.slice(0,2)
+        document.getElementById("id5").innerHTML += "<br><br>" + arrSlice5.join(",");
+
 
     </script>
 
@@ -77,11 +99,30 @@
     <h2>Ejercicio 7: Mostrar claves y valores de configuraciones del sistema</h2>
     <div id="id7"></div>
     <script>
-
+        let arrSistema = ["pantalla completa", "sonido activado", "modo oscuro"];
+        let resultado7 = ""
+        let iterator7 = arrSistema.entries();
+        
+        for (let [clave, valor] of iterator7) {
+        resultado7 += `Producto ${clave}: ${valor}<br>`;
+        }
+        let claves7 = [...arrSistema.keys()];
+        resultado7 += "Claves de productos: [" + claves7.join(", ") + "]";
+        document.getElementById("id7").innerHTML = resultado7;
+        
     </script>
     <h2>Ejercicio 8: Reorganizar comentarios de un blog</h2>
     <div id="id8"></div>
     <script>
+        let arrBlog = [5003, 5001, 5002, 5005, 5004];
+        document.getElementById("id8").innerHTML +=   arrBlog.join(",");
+        let arrSort8 = arrBlog.toSorted((a,b)=>a - b);
+        document.getElementById("id8").innerHTML += "<br><br>" + arrSort8.join(",");
+        let arrReverse8 = arrSort8.toReversed();
+        document.getElementById("id8").innerHTML += "<br><br>" + arrReverse8.join(",");
+        let arrSlice8 = arrReverse8.slice(0,2);
+        document.getElementById("id8").innerHTML += "<br><br>" + arrSlice8.join(",");
+
 
     </script>
 </body>
