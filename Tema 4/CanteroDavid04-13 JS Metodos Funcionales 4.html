@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>04-13 JS Metodos Funcionales 4</h1>
+
+    <h2>Ejercicio 1: Filtrar productos con precios menores a un valor</h2>
+    <div id="id1"></div>
+    <script>
+        let arrPreProductos = [100, 45, 30, 70, 25];
+        let buscado1 = arrPreProductos.filter(producto => producto < 50)
+        
+        document.getElementById("id1").innerHTML += buscado1;
+
+    </script>
+
+    <h2>Ejercicio 2: Desanidar listas de comentarios en un foro</h2>
+    <div id="id2"></div>
+    <script>
+        let arrComentarios = [
+        ["Buen post", "Gracias"],
+        ["Interesante"],
+        ["No estoy de acuerdo", ["Muy cierto", "Concuerdo"]]
+        ];
+
+        let buscado2 = arrComentarios.flat(2);
+
+        document.getElementById("id2").innerHTML += buscado2.join("-");
+    </script>
+
+    <h2>Ejercicio 3: Procesamiento de datos de usuarios y asignación de etiquetas</h2>
+    <div id="id3"></div>
+    <script>
+        const objUsu =[
+        {nombre: "paco", roles: ["cliente", "noob"]},
+        {nombre: "sonia",roles: ["admin", "VIP"]}];
+        let buscado3 = objUsu.flatMap(usuario => usuario.roles);
+
+        document.getElementById("id3").innerHTML += buscado3.join(",");
+
+    </script>
+    
+    <h2>Ejercicio 4: Imprimir una lista de tareas pendientes</h2>
+    <div id="id4"></div>
+    <script>
+        let arrTareas = ["Lavar platos", "Comprar comida", "Hacer ejercicio"]
+        let buscado4 = []
+        arrTareas.forEach((tarea, index) => buscado4.push(` ${index + 1}. ${tarea}`));
+
+        document.getElementById("id4").innerHTML += buscado4;
+
+    </script>
+
+    <h2>Ejercicio 5: Generar una lista de precios con IVA aplicado</h2>
+    <div id="id5"></div>
+    <script>
+        let arrPreciosOrig = [100,200,300];
+        let buscado5 = arrPreciosOrig.map(precios => precios * 1.21);
+
+        document.getElementById("id5").innerHTML += buscado5;
+
+    </script>
+
+    <h2>Ejercicio 6: Filtrar usuarios activos en un sistema</h2>
+    <div id="id6"></div>
+    <script>
+        const objUsuario = [
+            {nombre: "David", activo: true},
+            {nombre: "Catalina", activo: false},
+            {nombre: "Carolina", activo: true},
+        ];
+        let buscado6 = objUsuario.filter(activos => activos.activo == true)
+        document.getElementById("id6").innerHTML += buscado6.map(nom => nom.nombre).join(",");
+    </script>
+
+    <h2>Ejercicio 7: Simplificación de listas de categorías de productos</h2>
+    <div id="id7"></div>
+    <script>
+        let arrCategorías = ["Electrónica", ["Teléfonos", "Computadoras"], "Ropa"];
+        let buscado7= arrCategorías.flat();
+
+        document.getElementById("id7").innerHTML += buscado7.join(",");
+    </script>
+
+    <h2>Ejercicio 8: Crear una lista de nombres en mayúsculas</h2>
+    <div id="id8"></div>
+    <script>
+        let arrNombres = ["juan", "maría", "pedro"];
+        let buscado8 = arrNombres.map(mayus => mayus.toUpperCase())
+
+        document.getElementById("id8").innerHTML += buscado8.join(",");
+    </script>
+
+    <h2>Ejercicio 9: Imprimir las cantidades de productos vendidos</h2>
+    <div id="id9"></div>
+    <script>
+        let arrCantidad = [10, 20, 30, 40];
+        let buscado9 = arrCantidad.forEach()
+
+    </script>
+
+    <h2>Ejercicio 10: Calcular el precio total de productos con descuento</h2>
+    <div id="id10"></div>
+    <script>
+        let arrPrecios = [50, 100, 150];
+    </script>
+
+
+    <script>
+        const array2 = [1,2,3,45]
+        let producto = array2.reduce((acc, e)=> acc * e, 1)
+        document.getElementById("id10").innerHTML += producto;
+        const array3 = [1,2,3,45]
+        let mayor = array2.reduce((acc, e)=> (acc > e)? acc: e, -Infinity)
+        document.getElementById("id10").innerHTML += "<br>" + mayor;
+
+    </script>
+</body>
+</html>

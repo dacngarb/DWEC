@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>04-12 JS Metodos Funcionales 3</h1>
+
+    <h2>Ejercicio 1: Verificación de productos en un inventario</h2>
+    <div id="id1"></div>
+    <script>
+        let arrFruta = ["manzana", "naranja", "plátano", "pera"]
+        let buscadoF1 =  arrFruta.includes("naranja"); 
+        let buscadoF2 =  arrFruta.includes("mango", 2); 
+
+        document.getElementById("id1").innerHTML += buscadoF1;
+        document.getElementById("id1").innerHTML += "<br><br>" + buscadoF2 ;
+
+    </script>
+    
+    <h2>Ejercicio 2: Verificar si una variable es un array</h2>
+    <div id="id2"></div>
+    <script>
+        let arrNum = [10, 20, 30, 40, 50];
+        let palabra = "hola"
+
+        let buscado2N = Array.isArray(arrNum);
+        let buscado2P = Array.isArray(palabra);
+
+        document.getElementById("id2").innerHTML += arrNum + "->" + buscado2N;
+        document.getElementById("id2").innerHTML += "<br><br>" + palabra + "->"+ buscado2P;
+
+    </script>
+
+    <h2>Ejercicio 3: Validación de formularios</h2>
+    <div id="id3"></div>
+    <script>
+        let arrEstado = [true, true, false, true];
+        let buscado3 = arrEstado.every(campo => campo);
+
+        document.getElementById("id3").innerHTML += buscado3;
+
+    </script>
+
+    <h2>Ejercicio 4: Verificación de permisos de usuarios</h2>
+    <div id="id4"></div>
+    <script>
+        let arrPermisos = [false, false, true, false];
+        let buscado4 = arrPermisos.some(permiso => permiso)
+
+        document.getElementById("id4").innerHTML += buscado4;
+    </script>
+
+    <h2>Ejercicio 5: Encontrar el primer producto con stock bajo</h2>
+    <div id="id5"></div>
+    <script>
+        let arrStock = [15, 7, 25, 5]
+        let buscado5 = arrStock.find(cantidad => cantidad < 10)
+
+        document.getElementById("id5").innerHTML += buscado5;
+
+    </script>
+
+    <h2>Ejercicio 6: Encontrar el último pedido urgente</h2>
+    <div id="id6"></div>
+    <script>
+        let arrPedido = ["baja", "media", "alta", "baja"];
+        let buscado6 = arrPedido.findLast(prioridad => prioridad == "alta")
+
+        document.getElementById("id6").innerHTML += buscado6;
+
+    </script>
+
+    <h2>Ejercicio 7: Encontrar el índice del primer producto en oferta</h2>
+    <div id="id7"></div>
+    <script>
+        let arrProducto = [100, 50, 30, 150];
+        let buscado7 = arrProducto.findIndex(precio => precio < 50)
+
+        document.getElementById("id7").innerHTML += buscado7;
+        
+    </script>
+
+    <h2>Ejercicio 8: Encontrar el índice del último cliente VIP</h2>
+    <div id="id8"></div>
+    <script>
+        let arrCliente = ["regular", "VIP", "regular", "VIP"];
+        let buscado8 = arrCliente.findLastIndex(status => status = "VIP");
+
+        document.getElementById("id8").innerHTML += buscado8;
+    </script>
+
+    <h2>Ejercicio 9: Búsqueda del índice de un producto específico</h2>
+    <div id="id9"></div>
+    <script>
+        let arrPfruta = ["manzana", "naranja", "plátano"];
+        let buscado9P = arrPfruta.indexOf("plátano");
+        let buscado9M = arrPfruta.lastIndexOf("manzana");
+
+        document.getElementById("id9").innerHTML += buscado9P;
+        document.getElementById("id9").innerHTML += "<br><br>" + buscado9M;
+    </script>
+
+    <h2>Ejercicio 10: Validación de usuarios con un tipo específico</h2>
+    <div id="id10"></div>
+    <script>
+        let usuarios = ["usuario", "usuario", "admin", "moderador"];
+        let buscado10 = usuarios.includes("admin");
+        let buscado10A = usuarios.some(rol => rol == "admin");
+        
+        document.getElementById("id10").innerHTML += buscado10;
+        document.getElementById("id10").innerHTML += "<br><br>" + buscado10A;
+
+
+
+    </script>
+    
+</body>
+</html>
