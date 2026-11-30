@@ -99,7 +99,7 @@
     <div id="id9"></div>
     <script>
         let arrCantidad = [10, 20, 30, 40];
-        let buscado9 = arrCantidad.forEach()
+        let buscado9 = arrCantidad.forEach(cantidad =>  document.getElementById("id9").innerHTML += cantidad + " productos<br>")
 
     </script>
 
@@ -107,17 +107,10 @@
     <div id="id10"></div>
     <script>
         let arrPrecios = [50, 100, 150];
+        let buscado10 = arrPrecios.map(precio => precio * 0.9).join(", ")
+        document.getElementById("id10").innerHTML += buscado10;
     </script>
 
 
-    <script>
-        const array2 = [1,2,3,45]
-        let producto = array2.reduce((acc, e)=> acc * e, 1)
-        document.getElementById("id10").innerHTML += producto;
-        const array3 = [1,2,3,45]
-        let mayor = array2.reduce((acc, e)=> (acc > e)? acc: e, -Infinity)
-        document.getElementById("id10").innerHTML += "<br>" + mayor;
-
-    </script>
-</body>
+    
 </html>

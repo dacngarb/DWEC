@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+<body>
+    <h1>04-14 JS Metodos Funcionales 5 - reduce, reduceRight , join</h1>
+
+    <h2>Ejercicio 1: Sumar el total de ventas de un día </h2>
+    <div id="id1"></div>
+    <script>
+        let arrVentas = [100, 200, 300, 400]
+        let buscado1 = arrVentas.reduce((acc, e)=> acc + e, 0)
+        document.getElementById("id1").innerHTML += buscado1
+    </script>
+
+    <h2>Ejercicio 2: Concatenar nombres de empleados en orden inverso </h2>
+    <div id="id2"></div>
+    <script>
+        let arrNombre = ["Juan", "Antonia", "María", "Manolo"]
+        let buscado2 = arrNombre.reduceRight((acc, e) => acc + ", " + e)
+        document.getElementById("id2").innerHTML += buscado2
+    </script>
+
+    <h2>Ejercicio 3: Contar la cantidad de productos en un inventario </h2>
+    <div id="id3"></div>
+    <script>
+        let arrCantidades = [5, 10, 20, 15]
+        let buscado3 = arrCantidades.reduce((acc, e)=>acc + e,0)
+        document.getElementById("id3").innerHTML += buscado3
+    </script>
+
+    <h2>Ejercicio 4: Convertir una lista de palabras en una oración </h2>
+    <div id="id4"></div>
+    <script>
+        let arrPalabra = ["JS", "es", "increible"]
+        let buscado4 = arrPalabra.join(" ")
+        document.getElementById("id4").innerHTML += buscado4
+    </script>
+
+    <h2>Ejercicio 5: Convertir un array de números a una cadena </h2>
+    <div id="id5"></div>
+    <script>
+        let arrNum = [1, 2, 3, 4, 5]
+        let buscado5 = arrNum.toString()
+        document.getElementById("id5").innerHTML += buscado5
+    </script>
+
+    <h2>Ejercicio 6: Mostrar una lista de precios en formato local </h2>
+    <div id="id6"></div>
+    <script>
+        let arrPrecio = [1000, 2000, 3000]
+        let buscado6 = arrPrecio.toLocaleString("en-US", { style: "currency", currency: "USD" })
+        document.getElementById("id6").innerHTML += buscado6
+    </script>
+
+    <h2>Ejercicio 7: Calcular el total de ingresos de un mes </h2>
+    <div id="id7"></div>
+    <script>
+        let arrSemanales = [500, 1000, 1500, 2000]
+        let buscado7 = arrSemanales.reduce((acc, e)=>acc + e,0)
+        document.getElementById("id7").innerHTML += buscado7
+    </script>
+
+    <h2>Ejercicio 8: Crear un resumen de compras en orden inverso </h2>
+    <div id="id8"></div>
+    <script>
+        let arrProductos = ["Manzana", "Naranja", "Plátano"]
+        let buscado8 = arrProductos.reduceRight((acc, e) => acc + ", " + e)
+        document.getElementById("id8").innerHTML += buscado8
+    </script>
+
+    <h2>Ejercicio 9: Generar una cadena de números de un array </h2>
+    <div id="id9"></div>
+    <script>
+        let arrNumero = [10, 20, 30, 40]
+        let buscado9 = arrNumero.toString("")
+        document.getElementById("id9").innerHTML += buscado9
+    </script>
+
+    <h2>Ejercicio 10: Mostrar precios en diferentes formatos locales</h2>
+    <div id="id10"></div>
+    <script>
+        let arrPre = [1000, 1500, 2000]
+        let buscado10USD = arrPre.toLocaleString("en-US", { style: "currency", currency: "USD" })
+        let buscado10EUR = arrPre.toLocaleString("en-DE", { style: "currency", currency: "EUR" })
+
+        document.getElementById("id10").innerHTML += buscado10USD
+        document.getElementById("id10").innerHTML += "<BR>"+buscado10EUR
+    </script>
+
+</body>
+</html>

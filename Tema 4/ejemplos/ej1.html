@@ -80,5 +80,16 @@
 
         
     </script>
+
+    <script>
+        const array4 = [1,2,3,45]
+        let producto = array4.reduce((acc, e)=> acc * e, 1)
+        document.getElementById("id10").innerHTML += producto;
+        const array3 = [1,2,3,45]
+        let mayor = array4.reduce((acc, e)=> (acc > e)? acc: e, -Infinity)
+        document.getElementById("id10").innerHTML += "  <br>" + mayor;
+
+    </script>
+</body>
 </body>
 </html>
