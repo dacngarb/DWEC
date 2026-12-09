@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cantero García</title>
+</head>
+
+<body>
+
+    <h1>05-01 JS objeto Form</h1>
+    <form action="" method="post">
+        <div>
+            <fieldset>
+                <legend> Datos Personales </legend>
+                <p> Nombre: <input type="text" id="nombre" name="name_control" autofocus required /> </p>
+                <p> Contraseña: <input type="password" id="password" name="pass_control" required /></p>
+                <p> Correo Electrónico: <input type="email" id="email" name="email_control" required /></p>
+                <br />
+            </fieldset>
+            <fieldset>
+                <legend> Gustos </legend>
+                <br />
+                <p> URL: <input type="url" id="url" name="url_control"
+                        placeholder="Escripe la URL de tu página web personal" />
+                </p>
+                <p> Fecha: <input type="date" id="fecha" name="date_control" /> </p>
+                <p> Tiempo: <input type="time" id="tiempo" name="time_control" /> </p>
+                <p> Número (min -10, max 10): <input type="number" id="numero" name="number_control" min="-10" max="10"
+                        value="0" />
+                </p>
+                <p> Teléfono: <input type="tel" name="tel_control" id="telefono" /></p>
+                <p> Término de búsqueda: <input type="search" name="search_control" id="busqueda" /></p>
+                <p> Color Favorito: <input type="color" name="color_control" id="color" /></p>
+
+                <br /><br />
+            </fieldset>
+            <fieldset>
+                <legend> Informatica </legend>
+                <br />
+                <p> Sistema operativo:
+                    <select name="sistema_control">
+                        <option value="windows">Windows</option>
+                        <option value="linux">Linux</option>
+                        <option value="macos">Macos</option>
+                    </select>
+                </p>
+                <p> Que lenguaje de programación web conoces? </p>
+                <input name="lenguaje_control" type="checkbox" value="html5" checked /> Html5
+                <input name="lenguaje_control" type="checkbox" value="ccs3" checked /> Css3
+                <input name="lenguaje_control" type="checkbox" value="javascript" /> JavaScript
+                <input name="lenguaje_control" type="checkbox" value="php" /> Php
+                <input name="lenguaje_control" type="checkbox" value="python" /> Python </p>
+                <p> Sabes utilizar Python? </p>
+                <p> <input name="python_control" type="radio" value="si" checked /> Si <input name="python_control"
+                        type="radio" value="no" /> No </p>
+                <p> Comentarios: </p>
+                <p> <textarea name="comentario_control" rows="4" cols="50"></textarea> </p>
+                <p>
+
+                    <br /><br />
+                    <input type="submit" value="Submit!" />
+            </fieldset>
+        </div>
+    </form>
+
+    <h2> Ejercicio2 </h2>
+    <div id="Ejercicio2"> </div>
+    <input type="button" value="Ver Contenido" onclick="verEj1FormularioMetodo3()" />
+
+    <script>
+        /*
+        Crea una funcion que Use el Método 3 a través de la colección forms[] del objeto document,  
+        que contiene la referencia a todos los controles del formulario para para mostrar los
+         datos del formulario con InnerElements. Añade un boton que llame a esa función.
+        */
+
+        function verEj1FormularioMetodo3() {
+            var miformulario = document.forms[0];
+            var cadena = "";
+            for (i = 0; i < miformulario.length; i++) {
+                cadena += "<b>" + miformulario[i].name + ":</b> ";
+                cadena += miformulario[i].value + "<br>";
+            }
+            document.getElementById("Ejercicio2").innerHTML = cadena;
+        }
+    </script>
+
+
+
+    <h2> Ejercicio3 </h2>
+    <div id="Ejercicio3"> </div>
+    <input type="button" value="Ver Contenido" onclick="MostrarDatosName()" />
+    <script>
+        function MostrarDatosName() {
+            var miformulario = document.getElementsByTagName("form")[0];
+            var cadena = "";
+
+            for (var i = 0; i < miformulario.length; i++) {
+                cadena += "<b>" + miformulario[i].name + ":</b> ";
+                cadena += miformulario[i].value + "<br>";
+            }
+
+            document.getElementById("Ejercicio3").innerHTML = cadena;
+        }
+    </script>
+    <h2> Ejercicio4 </h2>
+    <div id="Ejercicio4"> </div>
+    <input type="button" value="Ver Contenido" onclick="MostrarDatosId()" />
+    <script>
+        function MostrarDatosId() {
+            var cadena = "";
+
+            cadena += "<b>Nombre:</b> " + document.getElementById("nombre").value + "<br>";
+            cadena += "<b>Contraseña:</b> " + document.getElementById("password").value + "<br>";
+            cadena += "<b>Correo:</b> " + document.getElementById("email").value + "<br>";
+            cadena += "<b>URL:</b> " + document.getElementById("url").value + "<br>";
+            cadena += "<b>Fecha:</b> " + document.getElementById("fecha").value + "<br>";
+            cadena += "<b>Tiempo:</b> " + document.getElementById("tiempo").value + "<br>";
+            cadena += "<b>Número:</b> " + document.getElementById("numero").value + "<br>";
+            cadena += "<b>Teléfono:</b> " + document.getElementById("telefono").value + "<br>";
+            cadena += "<b>Búsqueda:</b> " + document.getElementById("busqueda").value + "<br>";
+            cadena += "<b>Color:</b> " + document.getElementById("color").value + "<br>";
+
+            document.getElementById("Ejercicio4").innerHTML = cadena;
+        }
+    </script>
+
+    <h2> Ejercicio5</h2>
+    <div id="Ejercicio5"> </div>
+    <input type="button" value="Rellenar Formulario" onclick="RellenarFormulario()" />
+    <script>
+        function RellenarFormulario() {
+
+            document.getElementById("nombre").value = "David Cantero";
+            document.getElementById("password").value = "123456";
+            document.getElementById("email").value = "david@gmail.com";
+
+            document.getElementById("url").value = "https://www.google.com";
+            document.getElementById("fecha").value = "2005-05-15";
+            document.getElementById("tiempo").value = "12:30";
+
+            document.getElementById("numero").value = "5";
+            document.getElementById("telefono").value = "600123456";
+            document.getElementById("busqueda").value = "JavaScript";
+
+            document.getElementById("color").value = "#ff0000";
+
+            document.getElementById("sistema").value = "windows";
+
+            document.getElementById("html5").checked = true;
+            document.getElementById("css3").checked = true;
+            document.getElementById("javascript").checked = true;
+            document.getElementById("php").checked = false;
+            document.getElementById("python").checked = true;
+
+            document.getElementById("python_si").checked = true;
+
+            document.getElementById("comentarios").value =
+                "Estoy aprendiendo JavaScript y HTML.";
+
+        }
+    </script>
+    <h2> Ejercicio6 </h2>
+    <div id="Ejercicio6"> </div>
+    <input type="button" value="Comprobar Formulario" onclick="ComprobarFormulario()" />
+    <script>
+        function ComprobarFormulario() {
+            var objFormulario = document.forms[0];
+            var mensaje = "";
+            var vacio = false;
+            for (var i = 0; i < objFormulario.elements.length; i++) {
+                if (objFormulario.elements[i].value == "") {
+                    mensaje += "El campo " + objFormulario.elements[i].name + " está vacío.<br>";
+                    vacio = true;
+                }
+            }
+
+            if (vacio == false) {
+                mensaje = "Todos los campos están rellenados correctamente.";
+            }
+            document.getElementById("Ejercicio6").innerHTML = mensaje;
+        }
+    </script>
+</body>
+</html>
