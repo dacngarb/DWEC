@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Examen DWEC Tema 3</title>
+</head>
+
+<body>
+
+    <h1>Tu nombre</h1>
+
+    <h2>Ejercicio 1</h2>
+
+    <form>
+        Año: <input type="number" id="anio1"><br>
+        Mes: <input type="number" id="mes1"><br>
+        Día: <input type="number" id="dia1"><br>
+        <button type="button" id="boton1">Calcular</button>
+    </form>
+
+    <div id="salida1"></div>
+
+    <script>
+        document.getElementById("boton1").addEventListener("click", calcularFecha1);
+
+        function calcularFecha1() {
+            let anio = document.getElementById("anio1").value;
+            let mes = document.getElementById("mes1").value;
+            let dia = document.getElementById("dia1").value;
+
+            let fecha = new Date(anio, mes - 1, dia);
+            let fechaInicial = new Date(1970, 1, 1);
+
+            let dias = Math.floor((fecha - fechaInicial) / (1000 * 60 * 60 * 24));
+
+            document.getElementById("salida1").innerHTML = dias + " días";
+        }
+    </script>
+
+    <h2>Ejercicio 2</h2>
+
+    <button id="boton2">Empezar / Parar</button>
+    <div id="salida2">0.0</div>
+
+    <script>
+        let inicio2;
+        let intervalo2;
+        let funcionando2 = false;
+
+        document.getElementById("boton2").addEventListener("click", cronometro2);
+
+        function cronometro2() {
+            if (funcionando2 == false) {
+                inicio2 = Date.now();
+                funcionando2 = true;
+
+                intervalo2 = setInterval(function () {
+                    let tiempo = Date.now() - inicio2;
+                    document.getElementById("salida2").innerHTML = (tiempo / 100).toFixed(0) / 10;
+                }, 100);
+            } else {
+                clearInterval(intervalo2);
+                funcionando2 = false;
+
+                let tiempo = Date.now() - inicio2;
+                let segundos = Math.floor(tiempo / 1000);
+                let milisegundos = tiempo % 1000;
+
+                document.getElementById("salida2").innerHTML = segundos + " segundos y " + milisegundos + " milisegundos";
+            }
+        }
+    </script>
+
+    <h2>Ejercicio 3</h2>
+
+    <form>
+        Latitud: <input type="number" id="latitud3" step="any"><br>
+        Longitud: <input type="number" id="longitud3" step="any"><br>
+        <button type="button" id="boton3">Calcular distancia</button>
+    </form>
+
+    <div id="salida3"></div>
+
+    <script>
+        document.getElementById("boton3").addEventListener("click", distancia3);
+
+        function distancia3() {
+            let latitud = Number(document.getElementById("latitud3").value);
+            let longitud = Number(document.getElementById("longitud3").value);
+
+            navigator.geolocation.getCurrentPosition(function (posicion) {
+                let latitud2 = posicion.coords.latitude;
+                let longitud2 = posicion.coords.longitude;
+
+                let distancia = Math.sqrt(Math.pow(latitud - latitud2, 2) + Math.pow(longitud - longitud2, 2));
+
+                distancia = distancia * 111;
+
+                document.getElementById("salida3").innerHTML = distancia.toFixed(2) + " km";
+            });
+        }
+    </script>
+
+
+    <h2>Ejercicio 4</h2>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datejs/1.0.0/date.min.js"></script>
+
+    <button id="boton4">Calcular fechas</button>
+    <div id="salida4"></div>
+
+    <script>
+        document.getElementById("boton4").addEventListener("click", fechas4);
+
+        function fechas4() {
+            let ayer = Date.today().addDays(-1);
+
+            let martes = Date.today().addMonths(-1).moveToFirstDayOfMonth();
+            martes = martes.moveToDayOfWeek(Date.TUESDAY, 1).addDays(7);
+
+            let octubre = new Date(new Date().getFullYear(), 9, 1);
+            while (octubre.getDay() != 0) {
+                octubre.setDate(octubre.getDate() + 1);
+            }
+
+            let lunes = new Date(new Date().getFullYear() - 1, 0, 1);
+            while (lunes.getDay() != 1) {
+                lunes.setDate(lunes.getDate() + 1);
+            }
+
+            let dosAnios = Date.today().addYears(2);
+
+            let manana = Date.tomorrow();
+            manana.setHours(18, 30, 0);
+
+            document.getElementById("salida4").innerHTML =
+                "Ayer: " + ayer.toLocaleDateString() + "<br>" +
+                "Segundo martes del mes pasado: " + martes.toLocaleDateString() + "<br>" +
+                "Primer domingo de octubre: " + octubre.toLocaleDateString() + "<br>" +
+                "Primer lunes del año pasado: " + lunes.toLocaleDateString() + "<br>" +
+                "Dentro de dos años: " + dosAnios.toLocaleDateString() + "<br>" +
+                "Mañana a las 18:30: " + manana.toLocaleString();
+        }
+    </script>
+
+    <h2>Ejercicio 5</h2>
+
+    <form>
+        Números separados por comas:
+        <input type="text" id="numeros5">
+        <button type="button" id="boton5">Mostrar imágenes</button>
+    </form>
+
+    <div id="salida5"></div>
+
+    <script>
+        document.getElementById("boton5").addEventListener("click", imagenes5);
+
+        function imagenes5() {
+            let numeros = document.getElementById("numeros5").value.split(",");
+            let resultado = "";
+
+            for (let i = 0; i < numeros.length; i++) {
+                resultado += "<img src='numbers/" + numeros[i].trim() + ".png' width='60'>";
+            }
+
+            document.getElementById("salida5").innerHTML = resultado;
+        }
+    </script>
+
+    <h2>Ejercicio 6</h2>
+
+    <form>
+        Elige un color:
+        <input type="color" id="color6">
+        <button type="button" id="boton6">Calcular HSL</button>
+    </form>
+
+    <div id="salida6"></div>
+
+    <script>
+        document.getElementById("boton6").addEventListener("click", calcularHSL6);
+
+        function calcularHSL6() {
+            let color = document.getElementById("color6").value;
+
+            let r = parseInt(color.substring(1, 3), 16) / 255;
+            let g = parseInt(color.substring(3, 5), 16) / 255;
+            let b = parseInt(color.substring(5, 7), 16) / 255;
+
+            let max = Math.max(r, g, b);
+            let min = Math.min(r, g, b);
+
+            let h = 0;
+            let s = 0;
+            let l = (max + min) / 2;
+
+            if (max != min) {
+                let diferencia = max - min;
+
+                if (l > 0.5) {
+                    s = diferencia / (2 - max - min);
+                } else {
+                    s = diferencia / (max + min);
+                }
+
+                if (max == r) {
+                    h = (g - b) / diferencia;
+
+                    if (g < b) {
+                        h += 6;
+                    }
+                } else if (max == g) {
+                    h = (b - r) / diferencia + 2;
+                } else {
+                    h = (r - g) / diferencia + 4;
+                }
+
+                h = h * 60;
+            }
+
+            s = s * 100;
+            l = l * 100;
+
+            document.getElementById("salida6").innerHTML =
+                "H: " + h.toFixed(2) + "<br>" +
+                "S: " + s.toFixed(2) + "%<br>" +
+                "L: " + l.toFixed(2) + "%";
+        }
+    </script>
+
+    <h2>Ejercicio 9</h2>
+
+    <div id="salida9"></div>
+
+    <button id="derecha9">Rotar derecha</button>
+    <button id="izquierda9">Rotar izquierda</button>
+
+    <script>
+        let cantidad9 = Math.floor(Math.random() * 7) + 4;
+
+        let numeros9 = "";
+
+        for (let i = 0; i < cantidad9; i++) {
+            let numero = Math.floor(Math.random() * 9) + 1;
+            numeros9 += "<img src='numbers/" + numero + ".png' width='60'>";
+        }
+
+        document.getElementById("salida9").innerHTML = numeros9;
+
+        document.getElementById("derecha9").addEventListener("click", derecha9);
+        document.getElementById("izquierda9").addEventListener("click", izquierda9);
+
+        function derecha9() {
+            let primera = document.images[0].src;
+
+            for (let i = 0; i < document.images.length - 1; i++) {
+                document.images[i].src = document.images[i + 1].src;
+            }
+
+            document.images[document.images.length - 1].src = primera;
+        }
+
+        function izquierda9() {
+            let ultima = document.images[document.images.length - 1].src;
+
+            for (let i = document.images.length - 1; i > 0; i--) {
+                document.images[i].src = document.images[i - 1].src;
+            }
+
+            document.images[0].src = ultima;
+        }
+    </script>
+
+    <h2>Ejercicio 10</h2>
+
+    <button id="pedir10">Pedir carta</button>
+    <button id="parar10">Parar</button>
+    <button id="reiniciar10">Reiniciar</button>
+
+    <div id="salida10"></div>
+    <div id="cartas10"></div>
+    <div id="resultado10"></div>
+
+    <script>
+        let puntos10 = 0;
+
+        document.getElementById("pedir10").addEventListener("click", pedir10);
+        document.getElementById("parar10").addEventListener("click", parar10);
+        document.getElementById("reiniciar10").addEventListener("click", reiniciar10);
+
+        function pedir10() {
+            let carta = Math.floor(Math.random() * 12) + 1;
+            let valor = carta;
+
+            if (carta >= 10) {
+                valor = 0.5;
+            }
+
+            puntos10 += valor;
+
+            document.getElementById("cartas10").innerHTML +=
+                "<img src='numbers/" + carta + ".png' width='60'>";
+
+            document.getElementById("salida10").innerHTML = "Tus puntos: " + puntos10;
+
+            if (puntos10 > 7.5) {
+                document.getElementById("resultado10").innerHTML = "Has perdido";
+                document.getElementById("pedir10").disabled = true;
+                document.getElementById("parar10").disabled = true;
+            }
+        }
+
+        function parar10() {
+            let ordenador = Math.floor(Math.random() * 8) + 3;
+            let valorOrdenador = ordenador;
+
+            if (ordenador >= 10) {
+                valorOrdenador = 0.5;
+            }
+
+            document.getElementById("resultado10").innerHTML =
+                "Tus puntos: " + puntos10 + "<br>" +
+                "Puntos del ordenador: " + valorOrdenador + "<br>";
+
+            if (puntos10 > 7.5) {
+                document.getElementById("resultado10").innerHTML += "Has perdido";
+            } else if (valorOrdenador > 7.5 || puntos10 > valorOrdenador) {
+                document.getElementById("resultado10").innerHTML += "Has ganado";
+            } else {
+                document.getElementById("resultado10").innerHTML += "Has perdido";
+            }
+
+            document.getElementById("pedir10").disabled = true;
+            document.getElementById("parar10").disabled = true;
+        }
+
+        function reiniciar10() {
+            puntos10 = 0;
+
+            document.getElementById("salida10").innerHTML = "";
+            document.getElementById("cartas10").innerHTML = "";
+            document.getElementById("resultado10").innerHTML = "";
+
+            document.getElementById("pedir10").disabled = false;
+            document.getElementById("parar10").disabled = false;
+        }
+    </script>
+</body>
+
+</html>
