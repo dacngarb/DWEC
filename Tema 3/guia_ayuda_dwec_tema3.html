@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de ayuda DWEC - Tema 3</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.55;
+            margin: 0;
+            background: #f3f5f8;
+            color: #20242a
+        }
+
+        header {
+            background: #183153;
+            color: white;
+            padding: 32px 8%;
+        }
+
+        header h1 {
+            margin: 0 0 8px
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 18px
+        }
+
+        section {
+            background: white;
+            margin: 18px 0;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000c
+        }
+
+        h2 {
+            color: #183153;
+            border-bottom: 2px solid #dce5ef;
+            padding-bottom: 8px
+        }
+
+        h3 {
+            color: #28527a;
+            margin-top: 22px
+        }
+
+        pre {
+            background: #17212f;
+            color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 14px
+        }
+
+        code {
+            font-family: Consolas, monospace
+        }
+
+        .note {
+            background: #eef5ff;
+            padding: 12px;
+            border-left: 4px solid #3973ad;
+            border-radius: 5px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0
+        }
+
+        th,
+        td {
+            border: 1px solid #d5dce5;
+            padding: 9px;
+            text-align: left
+        }
+
+        th {
+            background: #eaf0f7
+        }
+
+        nav a {
+            display: inline-block;
+            margin: 5px 10px 5px 0;
+            color: #d9eaff
+        }
+
+        footer {
+            text-align: center;
+            color: #667085;
+            padding: 25px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guía de ayuda DWEC · Tema 3</h1>
+        <p>JavaScript básico: objetos nativos, fechas, cadenas, DOM y prácticas.</p>
+        <nav>
+            <a href="#estructura">Estructura</a><a href="#dom">DOM</a><a href="#strings">Strings</a>
+            <a href="#math">Math y Number</a><a href="#date">Date</a><a href="#browser">Navegador</a>
+            <a href="#practicas">Ejercicios tipo examen</a>
+        </nav>
+    </header>
+    <main>
+
+        <section id="estructura">
+            <h2>1. Estructura básica de una práctica</h2>
+            <p>Normalmente se prepara una entrada de datos, un botón, una función y un elemento donde mostrar el
+                resultado.</p>
+            <pre><code>&lt;form&gt;
+    Nombre: &lt;input type="text" id="nombre"&gt;
+    &lt;button type="button" id="boton"&gt;Mostrar&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", mostrar);
+
+function mostrar() {
+    let nombre = document.getElementById("nombre").value;
+    document.getElementById("salida").innerHTML = "Hola " + nombre;
+}
+&lt;/script&gt;</code></pre>
+            <ul>
+                <li><code>getElementById("nombre")</code> busca el elemento que tiene ese id.</li>
+                <li><code>.value</code> obtiene lo que ha escrito el usuario en un input.</li>
+                <li><code>addEventListener("click", funcion)</code> ejecuta la función al pulsar.</li>
+                <li><code>innerHTML</code> escribe el resultado dentro de un elemento.</li>
+            </ul>
+            <div class="note">En los ejercicios, cada id debe ser único. El nombre usado en JavaScript debe coincidir
+                exactamente con el id del HTML.</div>
+        </section>
+
+        <section id="dom">
+            <h2>2. Seleccionar elementos del HTML (DOM)</h2>
+            <h3>getElementById</h3>
+            <p>Selecciona un elemento por su id. No se escribe #.</p>
+            <pre><code>let titulo = document.getElementById("titulo");
+titulo.innerHTML = "Hola desde JavaScript";</code></pre>
+            <h3>querySelector</h3>
+            <p>Selecciona el primer elemento que coincida con un selector CSS.</p>
+            <pre><code>let parrafo = document.querySelector("p");
+parrafo.style.color = "red";
+
+let subtitulo = document.querySelector(".subtitulo");
+subtitulo.style.textDecoration = "underline";</code></pre>
+            <p>Recuerda: <code>#titulo</code> selecciona un id, <code>.subtitulo</code> selecciona una clase y
+                <code>p</code> selecciona una etiqueta.</p>
+            <h3>querySelectorAll</h3>
+            <p>Selecciona todos los elementos que coinciden. Se puede recorrer con un for.</p>
+            <pre><code>&lt;p class="linea"&gt;Texto 1&lt;/p&gt;
+&lt;p class="linea"&gt;Texto 2&lt;/p&gt;
+&lt;p class="linea"&gt;Texto 3&lt;/p&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+let elementos = document.querySelectorAll(".linea");
+let texto = "";
+
+for (let i = 0; i &lt; elementos.length; i++) {
+    texto += elementos[i].innerHTML + "&lt;br&gt;";
+}
+
+document.getElementById("salida").innerHTML = texto;
+&lt;/script&gt;</code></pre>
+            <table>
+                <tr>
+                    <th>Método</th>
+                    <th>Qué devuelve</th>
+                    <th>Cuándo usarlo</th>
+                </tr>
+                <tr>
+                    <td>getElementById("id")</td>
+                    <td>Un elemento</td>
+                    <td>Cuando conoces el id</td>
+                </tr>
+                <tr>
+                    <td>querySelector("selector")</td>
+                    <td>El primer elemento coincidente</td>
+                    <td>Para id, clase o etiqueta</td>
+                </tr>
+                <tr>
+                    <td>querySelectorAll("selector")</td>
+                    <td>Una lista de elementos</td>
+                    <td>Cuando necesitas varios</td>
+                </tr>
+            </table>
+            <h3>Cambiar atributos y estilos</h3>
+            <pre><code>document.getElementById("foto").src = "imagen2.jpg";
+document.getElementById("titulo").style.color = "blue";
+document.getElementById("titulo").innerHTML = "Nuevo título";</code></pre>
+        </section>
+
+        <section id="strings">
+            <h2>3. String: trabajar con textos</h2>
+            <p>Una cadena es un texto guardado entre comillas. Los métodos String permiten limpiar, buscar, cortar y
+                cambiar textos.</p>
+            <table>
+                <tr>
+                    <th>Propiedad o método</th>
+                    <th>Para qué sirve</th>
+                    <th>Ejemplo</th>
+                </tr>
+                <tr>
+                    <td>length</td>
+                    <td>Número de caracteres</td>
+                    <td><code>texto.length</code></td>
+                </tr>
+                <tr>
+                    <td>toUpperCase()</td>
+                    <td>Mayúsculas</td>
+                    <td><code>texto.toUpperCase()</code></td>
+                </tr>
+                <tr>
+                    <td>toLowerCase()</td>
+                    <td>Minúsculas</td>
+                    <td><code>texto.toLowerCase()</code></td>
+                </tr>
+                <tr>
+                    <td>trim()</td>
+                    <td>Quita espacios al principio y al final</td>
+                    <td><code>texto.trim()</code></td>
+                </tr>
+                <tr>
+                    <td>replace(a,b)</td>
+                    <td>Sustituye un texto por otro</td>
+                    <td><code>texto.replace("€","euros")</code></td>
+                </tr>
+                <tr>
+                    <td>split(",")</td>
+                    <td>Separa el texto y crea un array</td>
+                    <td><code>texto.split(",")</code></td>
+                </tr>
+                <tr>
+                    <td>charAt(0)</td>
+                    <td>Devuelve el carácter de una posición</td>
+                    <td><code>texto.charAt(0)</code></td>
+                </tr>
+                <tr>
+                    <td>indexOf("a")</td>
+                    <td>Indica dónde aparece un texto</td>
+                    <td><code>texto.indexOf("a")</code></td>
+                </tr>
+                <tr>
+                    <td>includes("a")</td>
+                    <td>Comprueba si contiene un texto</td>
+                    <td><code>texto.includes("a")</code></td>
+                </tr>
+                <tr>
+                    <td>slice(0,5)</td>
+                    <td>Extrae una parte</td>
+                    <td><code>texto.slice(0,5)</code></td>
+                </tr>
+            </table>
+            <h3>Ejemplo: limpiar y mostrar un nombre</h3>
+            <pre><code>&lt;input type="text" id="nombre"&gt;
+&lt;button id="boton"&gt;Mostrar&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", mostrar);
+
+function mostrar() {
+    let nombre = document.getElementById("nombre").value;
+    nombre = nombre.trim();
+    nombre = nombre.toLowerCase();
+    document.getElementById("salida").innerHTML = nombre;
+}
+&lt;/script&gt;</code></pre>
+            <h3>Backticks o comillas invertidas</h3>
+            <p>Las comillas invertidas permiten insertar variables con <code>${ }</code> y escribir varias líneas.</p>
+            <pre><code>let nombre = "Ana";
+let edad = 20;
+let mensaje = `Hola ${nombre}, tienes ${edad} años.`;
+
+document.getElementById("salida").innerHTML = mensaje;</code></pre>
+            <h3>Ejemplo: convertir cada palabra a mayúscula inicial</h3>
+            <pre><code>let nombre = "juan pérez";
+let palabras = nombre.trim().toLowerCase().split(" ");
+let resultado = "";
+
+for (let i = 0; i &lt; palabras.length; i++) {
+    resultado += palabras[i].charAt(0).toUpperCase() + palabras[i].slice(1) + " ";
+}
+
+document.getElementById("salida").innerHTML = resultado;</code></pre>
+            <h3>Ejemplo: crear una lista HTML</h3>
+            <pre><code>let usuario1 = "Ana";
+let usuario2 = "Pedro";
+let usuario3 = "María";
+
+let lista = `
+&lt;ul&gt;
+    &lt;li&gt;${usuario1}&lt;/li&gt;
+    &lt;li&gt;${usuario2}&lt;/li&gt;
+    &lt;li&gt;${usuario3}&lt;/li&gt;
+&lt;/ul&gt;`;
+
+document.getElementById("salida").innerHTML = lista;</code></pre>
+        </section>
+
+        <section id="math">
+            <h2>4. Math y Number: operaciones con números</h2>
+            <p><code>Math</code> se utiliza directamente, no hace falta crear un objeto con <code>new</code>.</p>
+            <table>
+                <tr>
+                    <th>Método</th>
+                    <th>Uso</th>
+                </tr>
+                <tr>
+                    <td><code>Math.sqrt(x)</code></td>
+                    <td>Raíz cuadrada</td>
+                </tr>
+                <tr>
+                    <td><code>Math.pow(x, y)</code></td>
+                    <td>Potencia</td>
+                </tr>
+                <tr>
+                    <td><code>Math.round(x)</code></td>
+                    <td>Redondea al entero más cercano</td>
+                </tr>
+                <tr>
+                    <td><code>Math.floor(x)</code></td>
+                    <td>Redondea hacia abajo</td>
+                </tr>
+                <tr>
+                    <td><code>Math.ceil(x)</code></td>
+                    <td>Redondea hacia arriba</td>
+                </tr>
+                <tr>
+                    <td><code>Math.random()</code></td>
+                    <td>Número aleatorio entre 0 y 1</td>
+                </tr>
+                <tr>
+                    <td><code>Math.max(a,b)</code></td>
+                    <td>Devuelve el mayor</td>
+                </tr>
+                <tr>
+                    <td><code>Math.min(a,b)</code></td>
+                    <td>Devuelve el menor</td>
+                </tr>
+                <tr>
+                    <td><code>Math.PI</code></td>
+                    <td>Valor de PI</td>
+                </tr>
+            </table>
+            <h3>Número aleatorio entre 1 y 10</h3>
+            <pre><code>let numero = Math.floor(Math.random() * 10) + 1;
+document.getElementById("salida").innerHTML = numero;</code></pre>
+            <h3>Redondear decimales</h3>
+            <pre><code>let precio = 12.5678;
+document.getElementById("salida").innerHTML = precio.toFixed(2);</code></pre>
+            <h3>Convertir texto a número</h3>
+            <pre><code>let edad = Number(document.getElementById("edad").value);
+let entero = parseInt("25");
+let decimal = parseFloat("12.5");</code></pre>
+            <p><code>toFixed(2)</code> muestra dos decimales. <code>Number()</code> convierte el valor de un input en
+                número.</p>
+        </section>
+
+        <section id="date">
+            <h2>5. Date: trabajar con fechas y horas</h2>
+            <p>Para crear una fecha se utiliza <code>new Date()</code>. Atención: los meses empiezan en 0. Enero es 0,
+                febrero es 1 y diciembre es 11.</p>
+            <pre><code>let fecha = new Date();
+let fecha2 = new Date(2025, 9, 9);
+
+let dia = fecha.getDate();
+let mes = fecha.getMonth() + 1;
+let anio = fecha.getFullYear();
+
+document.getElementById("salida").innerHTML =
+    dia + "/" + mes + "/" + anio;</code></pre>
+            <table>
+                <tr>
+                    <th>Método</th>
+                    <th>Devuelve</th>
+                </tr>
+                <tr>
+                    <td>getDate()</td>
+                    <td>Día del mes (1 a 31)</td>
+                </tr>
+                <tr>
+                    <td>getDay()</td>
+                    <td>Día de la semana (0 domingo, 6 sábado)</td>
+                </tr>
+                <tr>
+                    <td>getMonth()</td>
+                    <td>Mes (0 a 11)</td>
+                </tr>
+                <tr>
+                    <td>getFullYear()</td>
+                    <td>Año</td>
+                </tr>
+                <tr>
+                    <td>getHours()</td>
+                    <td>Hora</td>
+                </tr>
+                <tr>
+                    <td>getMinutes()</td>
+                    <td>Minutos</td>
+                </tr>
+                <tr>
+                    <td>getSeconds()</td>
+                    <td>Segundos</td>
+                </tr>
+                <tr>
+                    <td>getTime()</td>
+                    <td>Milisegundos desde 1/1/1970</td>
+                </tr>
+                <tr>
+                    <td>setDate(n)</td>
+                    <td>Cambia el día del mes</td>
+                </tr>
+                <tr>
+                    <td>setHours(n)</td>
+                    <td>Cambia la hora</td>
+                </tr>
+            </table>
+            <h3>Ejemplo: días transcurridos desde una fecha</h3>
+            <pre><code>&lt;input type="number" id="anio" placeholder="Año"&gt;
+&lt;input type="number" id="mes" placeholder="Mes"&gt;
+&lt;input type="number" id="dia" placeholder="Día"&gt;
+&lt;button id="boton"&gt;Calcular&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", calcular);
+
+function calcular() {
+    let anio = Number(document.getElementById("anio").value);
+    let mes = Number(document.getElementById("mes").value);
+    let dia = Number(document.getElementById("dia").value);
+
+    let fecha = new Date(anio, mes - 1, dia);
+    let inicio = new Date(1970, 1, 1);
+
+    let dias = Math.floor((fecha.getTime() - inicio.getTime()) / (1000 * 60 * 60 * 24));
+
+    document.getElementById("salida").innerHTML = dias + " días";
+}
+&lt;/script&gt;</code></pre>
+            <h3>Ejemplo: fecha de mañana</h3>
+            <pre><code>let manana = new Date();
+manana.setDate(manana.getDate() + 1);
+
+document.getElementById("salida").innerHTML = manana.toLocaleDateString();</code></pre>
+            <h3>Ejemplo: mostrar la hora</h3>
+            <pre><code>let fecha = new Date();
+let hora = fecha.getHours();
+let minutos = fecha.getMinutes();
+
+document.getElementById("salida").innerHTML = hora + ":" + minutos;</code></pre>
+        </section>
+
+        <section id="browser">
+            <h2>6. Objetos del navegador: window, location, navigator y document</h2>
+            <h3>window</h3>
+            <p>Representa la ventana o pestaña del navegador. Algunos métodos habituales son:</p>
+            <pre><code>alert("Hola");
+let nombre = prompt("Escribe tu nombre");
+let respuesta = confirm("¿Quieres continuar?");
+
+let ventana = window.open("https://www.google.com", "nueva", "width=600,height=400");
+ventana.close();</code></pre>
+            <p><code>alert()</code> muestra un aviso, <code>prompt()</code> pide un dato y <code>confirm()</code>
+                devuelve true o false.</p>
+            <h3>location</h3>
+            <p>Contiene información de la dirección de la página.</p>
+            <pre><code>document.getElementById("salida").innerHTML = location.href;
+document.getElementById("salida").innerHTML = location.hostname;
+document.getElementById("salida").innerHTML = location.pathname;</code></pre>
+            <p><code>location.href</code> muestra la URL completa. <code>location.reload()</code> vuelve a cargar la
+                página.</p>
+            <h3>navigator</h3>
+            <p>Contiene información del navegador y permite solicitar la ubicación si el usuario da permiso.</p>
+            <pre><code>document.getElementById("salida").innerHTML = navigator.userAgent;</code></pre>
+            <h3>Geolocalización</h3>
+            <pre><code>navigator.geolocation.getCurrentPosition(mostrarPosicion);
+
+function mostrarPosicion(posicion) {
+    let latitud = posicion.coords.latitude;
+    let longitud = posicion.coords.longitude;
+
+    document.getElementById("salida").innerHTML =
+        "Latitud: " + latitud + "&lt;br&gt;" +
+        "Longitud: " + longitud;
+}</code></pre>
+            <p>El navegador puede pedir permiso y la geolocalización normalmente necesita HTTPS o trabajar en localhost.
+            </p>
+            <h3>document</h3>
+            <p>Representa el documento HTML. Desde él seleccionamos y modificamos elementos.</p>
+            <pre><code>document.title = "Mi página";
+document.getElementById("salida").innerHTML = document.URL;</code></pre>
+        </section>
+
+        <section id="temporizador">
+            <h2>7. Temporizadores: setInterval y clearInterval</h2>
+            <p><code>setInterval()</code> repite una función cada cierto tiempo. El tiempo se indica en milisegundos.
+                <code>clearInterval()</code> detiene la repetición.</p>
+            <h3>Ejemplo: contador</h3>
+            <pre><code>&lt;button id="iniciar"&gt;Iniciar&lt;/button&gt;
+&lt;button id="parar"&gt;Parar&lt;/button&gt;
+&lt;div id="salida"&gt;0&lt;/div&gt;
+
+&lt;script&gt;
+let numero = 0;
+let intervalo;
+
+document.getElementById("iniciar").addEventListener("click", iniciar);
+document.getElementById("parar").addEventListener("click", parar);
+
+function iniciar() {
+    clearInterval(intervalo);
+
+    intervalo = setInterval(function() {
+        numero++;
+        document.getElementById("salida").innerHTML = numero;
+    }, 1000);
+}
+
+function parar() {
+    clearInterval(intervalo);
+}
+&lt;/script&gt;</code></pre>
+            <h3>Ejemplo: cronómetro sencillo</h3>
+            <pre><code>&lt;button id="boton"&gt;Empezar / Parar&lt;/button&gt;
+&lt;div id="salida"&gt;0.0&lt;/div&gt;
+
+&lt;script&gt;
+let inicio;
+let intervalo;
+let activo = false;
+
+document.getElementById("boton").addEventListener("click", cronometro);
+
+function cronometro() {
+    if (activo == false) {
+        inicio = Date.now();
+        activo = true;
+
+        intervalo = setInterval(function() {
+            let tiempo = Date.now() - inicio;
+            document.getElementById("salida").innerHTML = (tiempo / 1000).toFixed(1);
+        }, 100);
+    } else {
+        clearInterval(intervalo);
+        activo = false;
+    }
+}
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="scripts">
+            <h2>8. Cómo cargar JavaScript: script, defer y async</h2>
+            <table>
+                <tr>
+                    <th>Forma</th>
+                    <th>Qué ocurre</th>
+                    <th>Uso típico</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;script src="archivo.js"&gt;</code></td>
+                    <td>Detiene la lectura del HTML hasta descargar y ejecutar el script.</td>
+                    <td>Scripts sencillos colocados al final del body.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;script src="archivo.js" defer&gt;</code></td>
+                    <td>Descarga mientras se lee el HTML y ejecuta al terminar de analizarlo. Mantiene el orden.</td>
+                    <td>Scripts que usan elementos del HTML.</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;script src="archivo.js" async&gt;</code></td>
+                    <td>Descarga en paralelo y ejecuta al terminar la descarga. No garantiza el orden.</td>
+                    <td>Scripts independientes.</td>
+                </tr>
+            </table>
+            <p>Para las prácticas de clase, una opción sencilla es colocar el bloque <code>&lt;script&gt;</code> al
+                final del <code>&lt;body&gt;</code>, después de los elementos que utiliza.</p>
+        </section>
+
+        <section id="practicas">
+            <h2>9. Ejercicios tipo examen resueltos</h2>
+            <h3>Ejercicio 1. Separar números y mostrar imágenes</h3>
+            <pre><code>&lt;input type="text" id="numeros" value="1,2,3,4"&gt;
+&lt;button id="boton"&gt;Mostrar&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", mostrar);
+
+function mostrar() {
+    let numeros = document.getElementById("numeros").value.split(",");
+    let resultado = "";
+
+    for (let i = 0; i &lt; numeros.length; i++) {
+        resultado += "&lt;img src='numbers/" + numeros[i].trim() + ".png' width='50'&gt;";
+    }
+
+    document.getElementById("salida").innerHTML = resultado;
+}
+&lt;/script&gt;</code></pre>
+            <p>La carpeta <code>numbers</code> debe estar junto al archivo HTML y contener imágenes con nombres como
+                <code>1.png</code>, <code>2.png</code>, etc.</p>
+
+            <h3>Ejercicio 2. Número aleatorio</h3>
+            <pre><code>&lt;button id="boton"&gt;Generar número&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", generar);
+
+function generar() {
+    let numero = Math.floor(Math.random() * 6) + 1;
+    document.getElementById("salida").innerHTML = numero;
+}
+&lt;/script&gt;</code></pre>
+
+            <h3>Ejercicio 3. Calcular distancia aproximada entre coordenadas</h3>
+            <pre><code>&lt;input type="number" id="latitud" placeholder="Latitud" step="any"&gt;
+&lt;input type="number" id="longitud" placeholder="Longitud" step="any"&gt;
+&lt;button id="boton"&gt;Calcular&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", calcular);
+
+function calcular() {
+    let latitud = Number(document.getElementById("latitud").value);
+    let longitud = Number(document.getElementById("longitud").value);
+
+    navigator.geolocation.getCurrentPosition(function(posicion) {
+        let latitud2 = posicion.coords.latitude;
+        let longitud2 = posicion.coords.longitude;
+
+        let diferenciaLatitud = latitud - latitud2;
+        let diferenciaLongitud = longitud - longitud2;
+
+        let distancia = Math.sqrt(
+            diferenciaLatitud * diferenciaLatitud +
+            diferenciaLongitud * diferenciaLongitud
+        );
+
+        distancia = distancia * 111;
+
+        document.getElementById("salida").innerHTML = distancia.toFixed(2) + " km";
+    });
+}
+&lt;/script&gt;</code></pre>
+            <p>Es una aproximación sencilla usando 111 km por grado, como plantea el ejercicio. No es una medición
+                precisa para distancias reales.</p>
+
+            <h3>Ejercicio 4. Cambiar de RGB a HSL</h3>
+            <pre><code>&lt;input type="color" id="color"&gt;
+&lt;button id="boton"&gt;Calcular&lt;/button&gt;
+&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+document.getElementById("boton").addEventListener("click", calcular);
+
+function calcular() {
+    let color = document.getElementById("color").value;
+
+    let r = parseInt(color.substring(1, 3), 16) / 255;
+    let g = parseInt(color.substring(3, 5), 16) / 255;
+    let b = parseInt(color.substring(5, 7), 16) / 255;
+
+    let max = Math.max(r, g, b);
+    let min = Math.min(r, g, b);
+    let h = 0;
+    let s = 0;
+    let l = (max + min) / 2;
+
+    if (max != min) {
+        let diferencia = max - min;
+
+        if (l &gt; 0.5) {
+            s = diferencia / (2 - max - min);
+        } else {
+            s = diferencia / (max + min);
+        }
+
+        if (max == r) {
+            h = (g - b) / diferencia;
+            if (g &lt; b) {
+                h += 6;
+            }
+        } else if (max == g) {
+            h = (b - r) / diferencia + 2;
+        } else {
+            h = (r - g) / diferencia + 4;
+        }
+
+        h = h * 60;
+    }
+
+    s = s * 100;
+    l = l * 100;
+
+    document.getElementById("salida").innerHTML =
+        "H: " + h.toFixed(2) + "&lt;br&gt;" +
+        "S: " + s.toFixed(2) + "%&lt;br&gt;" +
+        "L: " + l.toFixed(2) + "%";
+}
+&lt;/script&gt;</code></pre>
+
+            <h3>Ejercicio 5. Crear texto con backticks y métodos String</h3>
+            <pre><code>&lt;div id="salida"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+let producto = "auriculares inalámbricos";
+let precio = 59.99;
+let marca = "SoundMax";
+
+let mensaje = `Los ${producto} de la marca ${marca} cuestan ${precio}€.`;
+
+let palabras = mensaje.split(" ");
+let resultado = "";
+
+for (let i = 0; i &lt; palabras.length; i++) {
+    resultado += palabras[i].charAt(0).toUpperCase() + palabras[i].slice(1) + " ";
+}
+
+resultado = resultado.replace("€", "euros");
+
+document.getElementById("salida").innerHTML = resultado;
+&lt;/script&gt;</code></pre>
+        </section>
+
+        <section id="chuleta">
+            <h2>10. Chuleta rápida: qué utilizar en cada caso</h2>
+            <table>
+                <tr>
+                    <th>Si el ejercicio pide...</th>
+                    <th>Utiliza...</th>
+                </tr>
+                <tr>
+                    <td>Leer lo escrito en un input</td>
+                    <td><code>getElementById("id").value</code></td>
+                </tr>
+                <tr>
+                    <td>Mostrar un resultado</td>
+                    <td><code>getElementById("salida").innerHTML</code></td>
+                </tr>
+                <tr>
+                    <td>Ejecutar al pulsar un botón</td>
+                    <td><code>addEventListener("click", funcion)</code></td>
+                </tr>
+                <tr>
+                    <td>Convertir un input a número</td>
+                    <td><code>Number()</code></td>
+                </tr>
+                <tr>
+                    <td>Separar texto por comas</td>
+                    <td><code>split(",")</code></td>
+                </tr>
+                <tr>
+                    <td>Recorrer elementos o datos</td>
+                    <td><code>for</code></td>
+                </tr>
+                <tr>
+                    <td>Crear una fecha</td>
+                    <td><code>new Date()</code></td>
+                </tr>
+                <tr>
+                    <td>Calcular días entre fechas</td>
+                    <td><code>getTime()</code> y dividir entre milisegundos de un día</td>
+                </tr>
+                <tr>
+                    <td>Crear un número aleatorio</td>
+                    <td><code>Math.floor(Math.random() * cantidad) + inicio</code></td>
+                </tr>
+                <tr>
+                    <td>Redondear decimales</td>
+                    <td><code>toFixed(2)</code></td>
+                </tr>
+                <tr>
+                    <td>Repetir una acción cada cierto tiempo</td>
+                    <td><code>setInterval()</code></td>
+                </tr>
+                <tr>
+                    <td>Parar una repetición</td>
+                    <td><code>clearInterval()</code></td>
+                </tr>
+                <tr>
+                    <td>Obtener la ubicación</td>
+                    <td><code>navigator.geolocation.getCurrentPosition()</code></td>
+                </tr>
+                <tr>
+                    <td>Seleccionar el primer elemento por clase</td>
+                    <td><code>querySelector(".clase")</code></td>
+                </tr>
+                <tr>
+                    <td>Seleccionar varios elementos</td>
+                    <td><code>querySelectorAll(".clase")</code></td>
+                </tr>
+            </table>
+            <div class="note"><strong>Consejo para el examen:</strong> identifica primero qué datos entran, qué
+                operación pide el enunciado y dónde tienes que mostrar el resultado. Después prepara el input, el botón,
+                la función y el div de salida.</div>
+        </section>
+
+        <footer>Guía de estudio basada en los materiales PDF y prácticas del Tema 3 de DWEC.</footer>
+    </main>
+</body>
+
+</html>
