@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen de JavaScript - Modelo B</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 12px 50px;
+      background: #f3f5fa;
+      color: #222;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.55;
+    }
+    h1, h2, h3 { color: #172f75; }
+    h1 { text-align: center; margin: 0 0 8px; }
+    .cabecera, .ejercicio {
+      max-width: 900px;
+      margin: 22px auto;
+      padding: 24px 28px;
+      background: white;
+      border: 1px solid #cbd2e8;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(20, 40, 90, .07);
+    }
+    .cabecera { text-align: center; background: #e9edff; }
+    .nombre { min-height: 28px; border-bottom: 1px solid #172f75; display: inline-block; min-width: 280px; }
+    .nota { color: #555; font-size: .95rem; }
+    code, pre {
+      background: #f0f2f7;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+    }
+    code { padding: 2px 5px; }
+    pre { padding: 12px 15px; overflow-x: auto; white-space: pre-wrap; }
+    .resultado {
+      min-height: 32px;
+      padding: 10px;
+      background: #f7f8fc;
+      border-left: 4px solid #6378c5;
+      border-radius: 4px;
+    }
+    .zona-codigo {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px dashed #9aa6ce;
+      border-radius: 8px;
+      background: #fbfcff;
+    }
+    .zona-codigo strong { color: #172f75; }
+    .aviso { font-weight: bold; color: #8a2c2c; }
+    button {
+      border: 0; border-radius: 6px; padding: 9px 14px;
+      background: #263f91; color: white; cursor: pointer;
+    }
+    input { padding: 7px; margin: 4px; max-width: 100%; }
+    ul { padding-left: 22px; }
+  </style>
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>Examen de JavaScript – Modelo B</h1>
+    <h2>Arrays, objetos, Set, Map y métodos funcionales</h2>
+    <p><strong>Nombre y apellidos: David Cantero García</strong> 
+    <p class="nota">Realiza los ejercicios en los espacios indicados. Cuando se solicite, muestra los resultados en el elemento HTML correspondiente.</p>
+  </header>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 1. Arrays: combinación por posiciones</h2>
+    <p>
+      Crea una función <code>combinarPorPosicion(...arrays)</code> que reciba un número indeterminado
+      de arrays y genere un nuevo array tomando, por turnos, un elemento de cada array.
+      Si un array ya no tiene elementos, debe continuar con los demás. No debes modificar los arrays originales.
+    </p>
+    <pre>const a = ["A", "B", "C", "D"];
+const b = [1, 2];
+const c = ["x", "y", "z"];
+
+combinarPorPosicion(a, b);
+// ["A", 1, "B", 2, "C", "D"]
+
+combinarPorPosicion(a, b, c);
+// ["A", 1, "x", "B", 2, "y", "C", "z", "D"]</pre>
+    <p>Prueba también con arrays vacíos y con arrays de longitudes muy diferentes.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Escribe aquí la función combinarPorPosicion(...arrays)
+
+// Realiza aquí las llamadas de prueba y muestra el resultado en #info1</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info1" class="resultado">Mostrar aquí los resultados.</div>
+    Array 1 <input type="text" value="1,2,3,45,5,6,7" id="array1"> <br>
+    Array 2 <input type="text" value="a,d,g,f,e,e,a" id="array2"> <br>
+    Array 3 <input type="text" value="23,654,66f,423,bgfgdg,dfsgs,sfdgfsfg" id="array3"> <br>
+    <button id="ej1"> Ejercicio 1</button> <br>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 1
+////////////////////////////////////
+document.getElementById("ej1").addEventListener("click",ejercicio1); 
+function ejercicio1() { 
+  
+
+  function ej1Combinado(...arrays) {
+            return arrays.flat();
+        }
+        let arrays =
+                document.getElementById("array1").value += 
+                document.getElementById("array2").value +=
+                document.getElementById("array3").value
+               
+            document.getElementById("info1").innerHTML =
+                ej1Combinado(...arrays).join(" ");
+        }
+
+        
+
+////////////////////////////////////
+</script>
+
+
+  <section class="ejercicio">
+    <h2>Ejercicio 2. Funciones: distintas formas de definición</h2>
+    <p>
+      Se quiere calcular el precio final de un pedido. La función recibirá el precio inicial
+      y un porcentaje de descuento. Si el descuento es negativo o superior a 100, se considerará 0.
+      El resultado se mostrará con dos decimales.
+    </p>
+    <p>Define la misma operación de estas cuatro formas:</p>
+    <ol>
+      <li>Como una función tradicional llamada <code>calcularPrecio</code>.</li>
+      <li>Como una función anónima asignada a la constante <code>calcularPrecioAnonima</code>.</li>
+      <li>Como una función flecha asignada a <code>calcularPrecioFlecha</code>.</li>
+      <li>Como una función flecha con un tercer parámetro opcional que indique el símbolo de moneda. Si no se recibe, utilizará <code>€</code>. Esta función debe devolver el precio acompañado del símbolo.</li>
+    </ol>
+    <pre>calcularPrecio(120, 25)              // 90
+calcularPrecioAnonima(80, 10)        // 72
+calcularPrecioFlecha(50, 150)        // 50
+calcularPrecioConMoneda(100, 20, "$") // "80.00 $"</pre>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Define aquí las cuatro versiones solicitadas.
+
+// Realiza las pruebas y muestra los resultados en #info2.</code></pre>
+    </div>
+    
+    <h3>Resultado:</h3><div id="info2" class="resultado">Mostrar aquí los resultados.</div>
+    <input type="number" id="num21" placeholder="precio final">
+    <input type="number" id="num22" placeholder="porcentaje">
+    <input type="text" id="simbolo" placeholder="simbolo"><br><br>
+   <button id="ej2a"> Ejercicio 2 tradicional</button>
+   <button id="ej2b"> Ejercicio 2 anónima</button>
+   <button id="ej2c"> Ejercicio 2 flecha </button>
+   <button id="ej2d"> Ejercicio 2 flecha asignada a funcion  con parametro </button>
+
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 2
+////////////////////////////////////
+
+document.getElementById("ej2a").addEventListener("click",ejercicio21); 
+function ejercicio21() { 
+let pf = Number(document.getElementById("num21").value);
+let pd = Number(document.getElementById("num22").value);
+   function calcularPrecio(pf, pd) {
+        return (pf - pf * pd)/100;
+    }
+  document.getElementById("info2").innerHTML=calcularPrecio(pf, pd)
+}
+
+
+document.getElementById("ej2b").addEventListener("click",ejercicio22); 
+function ejercicio22() { 
+let pf = Number(document.getElementById("num21").value);
+let pd = Number(document.getElementById("num22").value);
+   const calcularPrecioAnonima = function(pf, pd) {
+        return ((pf - pf) * pd)/100;
+    }
+  document.getElementById("info2").innerHTML=calcularPrecioAnonima(pf, pd)
+}
+
+
+document.getElementById("ej2c").addEventListener("click",ejercicio23); 
+function ejercicio23() { 
+let pf = Number(document.getElementById("num21").value);
+let pd = Number(document.getElementById("num22").value);
+   let calcularPrecioFlecha =(pf, pd) =>{
+        return (pf - pf * pd)/100;
+    }
+  document.getElementById("info2").innerHTML=calcularPrecioFlecha(pf, pd)
+}
+
+
+document.getElementById("ej2d").addEventListener("click",ejercicio24); 
+function ejercicio24() { 
+let pf = Number(document.getElementById("num21").value);
+let pd = Number(document.getElementById("num22").value);
+let simb = document.getElementById("simbolo").value;
+   let calcularPrecioFlechaparametro =(pf, pd, simb) =>{
+        return (pf - pf * pd)/100;
+    }
+  document.getElementById("info2").innerHTML=calcularPrecioFlechaparametro(pf, pd) + simb
+}
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 3. Conjuntos: Set</h2>
+    <p>Implementa las siguientes funciones utilizando el objeto <code>Set</code>:</p>
+    <ol>
+      <li><code>crearSet(...elementos)</code>: recibe elementos y devuelve un Set sin duplicados.</li>
+      <li><code>unionSet(set1, set2)</code>: devuelve un nuevo Set con todos los elementos de ambos conjuntos.</li>
+      <li><code>interseccionSet(set1, set2)</code>: devuelve los elementos que aparecen en los dos conjuntos.</li>
+      <li><code>diferenciaSet(set1, set2)</code>: devuelve los elementos que están en el primer conjunto, pero no en el segundo.</li>
+      <li><code>mostrarSet(conjunto)</code>: devuelve una cadena con los elementos separados por comas.</li>
+    </ol>
+    <pre>const s1 = crearSet("rojo", "azul", "rojo", "verde", "negro");
+const s2 = crearSet("azul", "blanco", "negro", "amarillo");
+
+mostrarSet(unionSet(s1, s2));
+// "rojo, azul, verde, negro, blanco, amarillo"
+
+mostrarSet(interseccionSet(s1, s2));
+// "azul, negro"
+
+mostrarSet(diferenciaSet(s1, s2));
+// "rojo, verde"</pre>
+    <p class="nota">Se valorará el uso correcto de los métodos y propiedades propios de <code>Set</code>.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa aquí las cinco funciones.
+// Crea los conjuntos de prueba y muestra todos los resultados en #info3.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info3" class="resultado">Mostrar aquí los resultados.</div>
+   <input type="text" id="ejinput31" value="rojo, azul, rojo, verde, negro" />   Set 1 <br>
+   <input type="text" id="ejinput32" value="azul, blanco, negro, amarillo"/>  Set 2 <br>   
+   <button id="ej3a"> Ejercicio 3a Crear Sets</button> 
+   <button id="ej3b"> Ejercicio 3b Unir Sets</button>
+   <button id="ej3c"> Ejercicio 3c interseccionSet Sets</button>
+   <button id="ej3d"> Ejercicio 3d diferenciaSet Sets</button>
+
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 3
+////////////////////////////////////
+
+
+function crearSet (...elementos){ 
+   return [...new Set(elementos)];
+}
+function mostrarSet (conjunto){ 
+  return conjunto.join(", ");
+}
+function unionSet(set1, set2){ 
+  return [...new Set([...set1, ...set2])];
+
+}
+function interseccionSet(set1, set2){ 
+  return [
+          ...set1.filter(n => set2.includes(n)),
+          ...set2.filter(n => set1.includes(n))
+  ];
+}
+function diferenciaSet(set1, set2){ 
+  return [
+    ...set1.filter(n => !set2.includes(n)),
+  ];
+}
+
+document.getElementById("ej3a").addEventListener("click",ejercicio3a); 
+function ejercicio3a() {  // Crear y mostrar
+  let array1 = document.getElementById("ejinput31")
+      .value.split(",");
+
+  let array2 = document.getElementById("ejinput32")
+      .value.split(",");
+
+  let conjunto = crearSet(array1, array2);
+  document.getElementById("info3").innerHTML=mostrarSet(conjunto)
+}
+
+
+document.getElementById("ej3b").addEventListener("click",ejercicio3b); 
+  function ejercicio3b() {  // unionSet y mostrar
+    let array1 = document.getElementById("ejinput31")
+      .value.split(",");
+
+    let array2 = document.getElementById("ejinput32")
+      .value.split(",");
+    let union = unionSet(array1, array2);
+
+  document.getElementById("info3").innerHTML=mostrarSet(union)
+}
+
+document.getElementById("ej3c").addEventListener("click",ejercicio3c); 
+function ejercicio3c() {  // interseccionSet y mostrar
+ 
+  let array1 = document.getElementById("ejinput31")
+      .value.split(",");
+
+    let array2 = document.getElementById("ejinput32")
+      .value.split(",");
+
+  let interseccion = interseccionSet(array1, array2);
+   document.getElementById("info3").innerHTML=mostrarSet(interseccion)
+}
+
+document.getElementById("ej3d").addEventListener("click",ejercicio3d); 
+function ejercicio3d() {  // diferenciaSet y mostrar
+
+   let array1 = document.getElementById("ejinput31")
+      .value.split(",");
+
+    let array2 = document.getElementById("ejinput32")
+      .value.split(",");
+    let diferentes = diferenciaSet(array1, array2);
+  document.getElementById("info3").innerHTML= mostrarSet(diferentes)
+}
+
+
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 4. Métodos funcionales 1: map</h2>
+    <p class="aviso">Este ejercicio debe resolverse utilizando métodos funcionales. No se permite utilizar bucles tradicionales.</p>
+    <p>
+      Crea una función <code>convertirEtiquetas(array)</code> que reciba un array de palabras
+      y devuelva otro array con cada palabra convertida en una etiqueta:
+      en mayúsculas y precedida por el carácter <code>#</code>.
+      Las palabras deben conservar su posición original.
+    </p>
+    <pre>convertirEtiquetas(["javascript", "html", "css", "react"]);
+// ["#JAVASCRIPT", "#HTML", "#CSS", "#REACT"]</pre>
+    <p>Si el array está vacío, debe devolver un array vacío.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa convertirEtiquetas usando map.
+// Prueba la función y muestra el resultado en #info4.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info4" class="resultado">Mostrar aquí los resultados.</div>
+   <button id="ej4"> Ejercicio 4</button>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 4
+////////////////////////////////////
+document.getElementById("ej4").addEventListener("click",ejercicio4); 
+function ejercicio4() { 
+  
+  let convertirEtique = (["javascript", "html", "css", "react"]);
+// ["#JAVASCRIPT", "#HTML", "#CSS", "#REACT"]
+function convertirEtiquetas(convertirEtique) {
+    return convertirEtique.map(palabra => {
+
+                return toUpperCase(palabra)
+            });
+
+  } 
+
+
+  document.getElementById("info4").innerHTML="#" + convertirEtiquetas(convertirEtique)
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 5. Métodos funcionales 2: reduce</h2>
+    <p class="aviso">Este ejercicio debe resolverse utilizando métodos funcionales.</p>
+    <p>
+      Crea una función <code>calcularPuntuacion(array)</code> que reciba un array de números.
+      Debe sumar cada número multiplicado por su posición (índice) más uno.
+      La posición se cuenta desde 1, no desde 0.
+    </p>
+    <pre>calcularPuntuacion([4, 2, 5, 3]);
+// (4 * 1) + (2 * 2) + (5 * 3) + (3 * 4)
+// 4 + 4 + 15 + 12 = 35</pre>
+    <p>Si el array está vacío, el resultado debe ser 0.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa calcularPuntuacion usando reduce.
+// Realiza varias pruebas y muestra los resultados en #info5.</code></pre>
+    </div>
+    <h3>Resultado:</h3>
+    <input id="numeros5" value="[4, 2, 5, 3]">
+    <div id="info5" class="resultado">Mostrar aquí los resultados.</div>
+   <button id="ej5"> Ejercicio 5</button>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 5
+////////////////////////////////////
+document.getElementById("ej5").addEventListener("click",ejercicio5); 
+ 
+function ejercicio5() { 
+  let arrayA = [4, 2, 5, 3]
+  function calcularPuntuacion(arrayA)  {
+
+    return arrayA.reduce((total, numero, indice) => {
+
+    return total + numero * indice +1;
+
+    }, 1);
+  }
+  let numeros =  document.getElementById("numeros5").value
+  document.getElementById("info5").innerHTML=calcularPuntuacion(...numeros)
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 6. Métodos funcionales 3: ordenar objetos</h2>
+    <p class="aviso">Utiliza métodos funcionales y el método sort. No modifiques el array original.</p>
+    <p>
+      Dispones de un array de objetos que representan libros. Crea una función
+      <code>ordenarLibros(libros)</code> que devuelva una copia ordenada con estos criterios:
+    </p>
+    <ol>
+      <li>Primero, por número de páginas de menor a mayor.</li>
+      <li>Si dos libros tienen el mismo número de páginas, por título en orden alfabético.</li>
+    </ol>
+    <pre>const libros = [
+  { titulo: "Zoología", paginas: 120 },
+  { titulo: "JavaScript", paginas: 250 },
+  { titulo: "Álgebra", paginas: 120 },
+  { titulo: "CSS", paginas: 80 }
+];
+
+ordenarLibros(libros);
+// [
+//   { titulo: "CSS", paginas: 80 },
+//   { titulo: "Álgebra", paginas: 120 },
+//   { titulo: "Zoología", paginas: 120 },
+//   { titulo: "JavaScript", paginas: 250 }
+// ]</pre>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa ordenarLibros.
+// Comprueba que el array original mantiene su orden.
+// Muestra el resultado en #info6.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info6" class="resultado">Mostrar aquí los resultados.</div>
+ <button id="ej6"> Ejercicio 6</button>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 6
+////////////////////////////////////
+document.getElementById("ej6").addEventListener("click",ejercicio6); 
+function ejercicio6() { 
+
+  const libros = [
+  { titulo: "Zoología", paginas: 120 },
+  { titulo: "JavaScript", paginas: 250 },
+  { titulo: "Álgebra", paginas: 120 },
+  { titulo: "CSS", paginas: 1 },
+  { titulo: "CSS2", paginas: 80 },
+  { titulo: "CSS3", paginas: 180 },
+  { titulo: "React", paginas: 1000 },
+  { titulo: "Angular", paginas: 1000 }
+];
+
+function ordenarLibros(libros) {
+}
+
+
+  document.getElementById("info6").innerHTML="Resultado"
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 7. Métodos funcionales 4: arrays de arrays</h2>
+    <p class="aviso">Resuelve el ejercicio mediante métodos funcionales, especialmente reduce.</p>
+    <p>
+      Crea una función <code>sumarMatriz(matriz)</code> que reciba un array de arrays
+      de números y devuelva la suma de todos sus elementos. Las filas pueden tener
+      longitudes diferentes e incluso puede haber filas vacías.
+    </p>
+    <pre>sumarMatriz([
+  [2, 3, 1],
+  [5],
+  [],
+  [4, 2]
+]);
+// 17</pre>
+    <p>Si la matriz está vacía o no contiene números, debe devolver 0.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa sumarMatriz usando reduce.
+// Prueba con matrices de diferentes dimensiones y muestra el resultado en #info7.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info7" class="resultado">Mostrar aquí los resultados.</div>
+    <textarea id="ej7matriz" wrap="hard" rows="7" cols="20">
+  [2, 3, 1],
+  [5],
+  [],
+  [4, 2]
+   </textarea> <br> 
+  <button id="ej7"> Ejercicio 7</button>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 7
+////////////////////////////////////
+document.getElementById("ej7").addEventListener("click",ejercicio7); 
+
+  function sumarMatriz(matriz) {
+    return matriz.reduce((total, mz) => {
+
+    return total + mz.reduce((suma, elemento) => {
+      return suma + elemento;
+    }, 0);
+
+  }, 0);
+
+}
+function ejercicio7() { 
+  let numeros = document.getElementById("ej7matriz").value
+              
+  document.getElementById("info7").innerHTML=sumarMatriz(numeros);
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 8. Métodos funcionales 5: reduce y agrupación</h2>
+    <p class="aviso">Debes utilizar reduce para realizar la agrupación.</p>
+    <p>
+      Crea una función <code>contarCategorias(productos)</code> que reciba un array de objetos.
+      Cada objeto tendrá las propiedades <code>nombre</code> y <code>categoria</code>.
+      La función debe contar cuántos productos hay en cada categoría y devolver un array
+      de arrays con el formato <code>[categoria, cantidad]</code>.
+    </p>
+    <pre>const productos = [
+  { nombre: "Ratón", categoria: "perifericos" },
+  { nombre: "Teclado", categoria: "perifericos" },
+  { nombre: "Monitor", categoria: "pantallas" },
+  { nombre: "Webcam", categoria: "perifericos" },
+  { nombre: "Proyector", categoria: "pantallas" },
+  { nombre: "SSD", categoria: "almacenamiento" }
+];
+
+contarCategorias(productos);
+// [
+//   ["perifericos", 3],
+//   ["pantallas", 2],
+//   ["almacenamiento", 1]
+// ]</pre>
+    <p>Ordena el resultado de mayor a menor cantidad. En caso de empate, ordena por el nombre de la categoría.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa contarCategorias utilizando reduce para contar.
+// Ordena el resultado y muestra la salida en #info8.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info8" class="resultado">Mostrar aquí los resultados.</div>
+<button id="ej8"> Ejercicio 8</button>
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 8
+////////////////////////////////////
+document.getElementById("ej8").addEventListener("click",ejercicio8); 
+const productos = [
+  { nombre: "Ratón", categoria: "perifericos" },
+  { nombre: "Teclado", categoria: "perifericos" },
+  { nombre: "Monitor", categoria: "pantallas" },
+  { nombre: "Webcam", categoria: "perifericos" },
+  { nombre: "Proyector", categoria: "pantallas" },
+  { nombre: "SSD", categoria: "almacenamiento" }
+];
+
+contarCategorias(productos);
+// [
+//   ["perifericos", 3],
+//   ["pantallas", 2],
+//   ["almacenamiento", 1]
+// ]
+
+  function contarCategorias(productos) {
+    let resultado = productos.reduce((acumulador, palabra) => {
+
+      let encontrado = acumulador.find(
+        elemento => elemento[0] === palabra
+      );
+
+      if (encontrado) {
+        encontrado[1]++;
+      } else {
+        acumulador.push([palabra, 1]);
+      }
+
+      return acumulador;
+
+    }, []);
+    return resultado.sort((a, b) => b[1] - a[1]);
+  }
+
+  function ejercicio8() {
+
+    document.getElementById("info8").innerHTML = contarCategorias(resultado).map(elemento => elemento.join(", "))
+                    .join("<br>");
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 9. Objetos: gestión de inventario</h2>
+    <p>
+      Un almacén guarda sus productos en un array de objetos. Cada producto tiene
+      <code>id</code>, <code>nombre</code>, <code>precio</code> y <code>stock</code>.
+      Crea las siguientes funciones:
+    </p>
+    <ol>
+      <li><code>buscarProducto(productos, id)</code>: devuelve el objeto cuyo id coincida. Si no existe, devuelve <code>null</code>.</li>
+      <li><code>productosAgotados(productos)</code>: devuelve un nuevo array con los productos cuyo stock sea 0.</li>
+      <li><code>valorInventario(productos)</code>: calcula el valor total del inventario sumando <code>precio * stock</code> de todos los productos.</li>
+      <li><code>nombresProductos(productos)</code>: devuelve un array con los nombres de los productos cuyo stock sea mayor que 0, ordenados alfabéticamente.</li>
+    </ol>
+    <pre>const almacen = [
+  { id: 1, nombre: "Portátil", precio: 650, stock: 3 },
+  { id: 2, nombre: "Ratón", precio: 15, stock: 0 },
+  { id: 3, nombre: "Monitor", precio: 180, stock: 2 },
+  { id: 4, nombre: "Teclado", precio: 30, stock: 0 }
+];
+
+buscarProducto(almacen, 3);       // { id: 3, nombre: "Monitor", ... }
+productosAgotados(almacen);       // Ratón y Teclado
+valorInventario(almacen);         // 2310
+nombresProductos(almacen);        // ["Monitor", "Portátil"]</pre>
+    <p class="nota">Puedes utilizar <code>find</code>, <code>filter</code>, <code>map</code>, <code>reduce</code> y <code>sort</code> cuando lo consideres adecuado.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa las cuatro funciones.
+// Realiza las pruebas y muestra los resultados en #info9.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info9" class="resultado">Mostrar aquí los resultados.</div>
+
+     <button id="ej9a"> ej9a  buscarProducto</button> <input type="text" id="ej9ainput" >  ID Producto a buscar <br> 
+    <button id="ej9b"> ej9b Mostrar productosAgotados</button> <br> 
+ <button id="ej9c"> ej9c valorInventario    </button> <br>  
+ <button id="ej9d">ej9d  nombres Productos</button> <br> <br> 
+
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 9
+////////////////////////////////////
+function buscarProducto(productos, id) {} //  devuelve el objeto cuyo id coincida. Si no existe, devuelve <code>null</code>.</li>
+     function productosAgotados(productos){} //  devuelve un nuevo array con los productos cuyo stock sea 0.</li>
+    function valorInventario(productos){} //  calcula el valor total del inventario sumando <code>precio * stock</code> de todos los productos.</li>
+    function nombresProductos(productos) {} //  devuelve un array con los nombres de los productos cuyo stock sea mayor que 0, ordenados alfabéticamente.</li>
+
+
+document.getElementById("ej9a").addEventListener("click",ejercicio9a); 
+function ejercicio9a() { 
+  document.getElementById("info9").innerHTML="buscarProducto"
+}
+
+document.getElementById("ej9b").addEventListener("click",ejercicio9b); 
+function ejercicio9b() { 
+  document.getElementById("info9").innerHTML="productosAgotados"
+}
+
+document.getElementById("ej9c").addEventListener("click",ejercicio9c); 
+function ejercicio9c() { 
+  document.getElementById("info9").innerHTML="Resultado valorInventario"
+}
+
+document.getElementById("ej9d").addEventListener("click",ejercicio9d); 
+function ejercicio9d() { 
+  document.getElementById("info9").innerHTML="Resultado nombresProductos"
+}
+
+////////////////////////////////////
+</script>
+
+  <section class="ejercicio">
+    <h2>Ejercicio 10. Map: gestión de calificaciones</h2>
+    <p>
+      Utiliza un objeto <code>Map</code> para almacenar las calificaciones de un grupo.
+      La clave será el nombre del alumno y el valor será un array con sus notas.
+      Crea las siguientes funciones:
+    </p>
+    <ol>
+      <li><code>registrarAlumno(map, nombre, notas)</code>: añade el alumno y sus notas. Si ya existe, sustituye sus notas anteriores.</li>
+      <li><code>mediaAlumno(map, nombre)</code>: devuelve la media de sus notas. Si el alumno no existe o no tiene notas, devuelve <code>null</code>.</li>
+      <li><code>alumnosAprobados(map)</code>: devuelve un array con los nombres de los alumnos cuya media sea igual o superior a 5.</li>
+      <li><code>mostrarCalificaciones(map)</code>: devuelve un array de objetos con las propiedades <code>nombre</code>, <code>notas</code> y <code>media</code>, ordenado por media de mayor a menor.</li>
+    </ol>
+    <pre>const clase = new Map();
+
+registrarAlumno(clase, "Ana", [7, 8, 6]);
+registrarAlumno(clase, "Luis", [3, 4, 5]);
+registrarAlumno(clase, "Marta", [9, 8, 10]);
+registrarAlumno(clase, "Pablo", []);
+
+mediaAlumno(clase, "Ana"); // 7
+mediaAlumno(clase, "Pablo"); // null
+alumnosAprobados(clase); // ["Ana", "Marta"]
+
+mostrarCalificaciones(clase);
+// [
+//   { nombre: "Marta", notas: [9, 8, 10], media: 9 },
+//   { nombre: "Ana", notas: [7, 8, 6], media: 7 },
+//   { nombre: "Luis", notas: [3, 4, 5], media: 4 }
+// ]</pre>
+    <p class="nota">Recuerda que <code>Map</code> dispone, entre otros, de los métodos <code>set</code>, <code>get</code>, <code>has</code>, <code>delete</code> y de la propiedad <code>size</code>.</p>
+    <div class="zona-codigo"><strong>Zona de código:</strong>
+      <pre><code>// Implementa las cuatro funciones.
+// Crea el Map, realiza las pruebas y muestra los resultados en #info10.</code></pre>
+    </div>
+    <h3>Resultado:</h3><div id="info10" class="resultado">Mostrar aquí los resultados.</div>
+ <button id="ej10"> Ejercicio 10</button>
+
+  <button id="ej10a"> ej10a  registrarAlumno</button> <input type="text" id="ej10ainput" > Alumno  // <input type="text" id="ej10binput"  value="2,4,5"> Notas <br> 
+  <button id="ej10b"> ej10b Mostrar mediaAlumno </button> <input type="text" id="ej10binput" > Alumno  <br> 
+ <button id="ej10c"> ej10c alumnosAprobados    </button> <br>  
+ <button id="ej10d">ej10d  mostrarCalificaciones  </button> <br> <br> 
+  </section>
+
+<script> 
+////////////////////////////////////
+//// Ejercicio 10
+////////////////////////////////////
+
+document.getElementById("ej10a").addEventListener("click",ejercicio10a); 
+function ejercicio10a() { 
+  document.getElementById("info10").innerHTML="registrarAlumno"
+}
+
+document.getElementById("ej10b").addEventListener("click",ejercicio10b); 
+function ejercicio10b() { 
+  document.getElementById("info10").innerHTML="mediaAlumno"
+}
+
+document.getElementById("ej10c").addEventListener("click",ejercicio10c); 
+function ejercicio10c() { 
+  document.getElementById("info10").innerHTML="Resultado alumnosAprobados"
+}
+
+document.getElementById("ej10d").addEventListener("click",ejercicio10d); 
+function ejercicio10d() { 
+  document.getElementById("info10").innerHTML="Resultado mostrarCalificaciones"
+}
+
+////////////////////////////////////
+</script>
+
+</body>
+</html>
